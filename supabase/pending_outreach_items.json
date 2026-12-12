@@ -1,0 +1,23 @@
+{
+  "source": "Content Pipeline",
+  "status": "pending_or_outreach",
+  "publication_allowed": false,
+  "pending_items": [
+    {
+      "name": "Community Spotlights Slot #1",
+      "slot_type": "Holder Builder"
+    },
+    {
+      "name": "Community Spotlights Slot #2",
+      "slot_type": "Artist / Content Creator"
+    },
+    {
+      "name": "Cohort 1 Builder Project Submission #1",
+      "slot_type": "Builder Project Submission"
+    },
+    {
+      "name": "Cohort 1 Builder Project Submission #2",
+      "slot_type": "Builder Project Submission"
+    }
+  ]
+}

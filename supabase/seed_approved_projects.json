@@ -1,0 +1,119 @@
+{
+  "source": "Content Pipeline",
+  "approval_status": "Approved",
+  "verification_status": "Verified",
+  "approval_date": "2026-12-12",
+  "independence_disclaimer": "PridePulse is an independent community platform and is not officially endorsed by Crypto.com or the Loaded Lions team.",
+  "approved_items": [
+    {
+      "slug": "loaded-lions-official-collection",
+      "name": "Loaded Lions Official Collection",
+      "website_url": "https://loadedlions.com",
+      "verification_status": "Verified",
+      "approval_status": "Approved",
+      "approval_date": "2026-12-12",
+      "human_reviewed": true,
+      "is_published": true
+    },
+    {
+      "slug": "loaded-lions-whitepaper-docs",
+      "name": "Loaded Lions Whitepaper & Docs",
+      "website_url": "https://whitepaper.loadedlions.com",
+      "verification_status": "Verified",
+      "approval_status": "Approved",
+      "approval_date": "2026-12-12",
+      "human_reviewed": true,
+      "is_published": true
+    },
+    {
+      "slug": "loaded-lions-mane-city",
+      "name": "Loaded Lions: Mane City",
+      "website_url": "https://loadedlions.com",
+      "verification_status": "Verified",
+      "approval_status": "Approved",
+      "approval_date": "2026-12-12",
+      "human_reviewed": true,
+      "is_published": true
+    },
+    {
+      "slug": "lion-token-ecosystem-hub",
+      "name": "$LION Token Ecosystem Hub",
+      "website_url": "https://whitepaper.loadedlions.com",
+      "verification_status": "Verified",
+      "approval_status": "Approved",
+      "approval_date": "2026-12-12",
+      "human_reviewed": true,
+      "is_published": true
+    },
+    {
+      "slug": "cyber-cubs-collection",
+      "name": "Cyber Cubs Collection",
+      "website_url": "https://crypto.com/nft",
+      "verification_status": "Verified",
+      "approval_status": "Approved",
+      "approval_date": "2026-12-12",
+      "human_reviewed": true,
+      "is_published": true
+    },
+    {
+      "slug": "dark-lions-collection",
+      "name": "Dark Lions Collection",
+      "website_url": "https://crypto.com/nft",
+      "verification_status": "Verified",
+      "approval_status": "Approved",
+      "approval_date": "2026-12-12",
+      "human_reviewed": true,
+      "is_published": true
+    },
+    {
+      "slug": "crypto-com-land-the-first-frontier",
+      "name": "Crypto.com Land – The First Frontier",
+      "website_url": "https://crypto.com/nft",
+      "verification_status": "Verified",
+      "approval_status": "Approved",
+      "approval_date": "2026-12-12",
+      "human_reviewed": true,
+      "is_published": true
+    },
+    {
+      "slug": "loaded-lions-open-license-portal",
+      "name": "Loaded Lions Open License Portal",
+      "website_url": "https://github.com/LoadedLions/OpenLicens",
+      "verification_status": "Verified",
+      "approval_status": "Approved",
+      "approval_date": "2026-12-12",
+      "human_reviewed": true,
+      "is_published": true
+    },
+    {
+      "slug": "loaded-lions-grants-program-cohort-1",
+      "name": "Loaded Lions Grants Program (Cohort 1)",
+      "website_url": "https://loadedlions.com",
+      "verification_status": "Verified",
+      "approval_status": "Approved",
+      "approval_date": "2026-12-12",
+      "human_reviewed": true,
+      "is_published": true
+    },
+    {
+      "slug": "crypto-com-product-news-loaded-lions-tag",
+      "name": "Crypto.com Product News (Loaded Lions Tag)",
+      "website_url": "https://crypto.com/en/product-news",
+      "verification_status": "Verified",
+      "approval_status": "Approved",
+      "approval_date": "2026-12-12",
+      "human_reviewed": true,
+      "is_published": true
+    },
+    {
+      "slug": "cronos-explorer-loaded-lions-contract-tracker",
+      "name": "Cronos Explorer (Loaded Lions Contract Tracker)",
+      "website_url": "https://explorer.cronos.org",
+      "verification_status": "Verified",
+      "approval_status": "Approved",
+      "approval_date": "2026-12-12",
+      "human_reviewed": true,
+      "is_published": true
+    }
+  ]
+}
