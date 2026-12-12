@@ -1,6 +1,7 @@
 import "./styles.css";
 
 const seedUrl = "/supabase/seed_approved_projects.json";
+const defaultProjectLogo = "/assets/lion-p-icon.png";
 
 const app = document.querySelector("#app");
 const themeStorageKey = "pridepulse-theme";
@@ -133,18 +134,41 @@ function bindNavigation() {
 }
 
 function projectCard(project) {
+  const projectLogo = getProjectLogo(project.logo_url);
   return `
     <article class="project-card">
-      <h3><a class="project-card-link" href="#/projects/${encodeURIComponent(project.slug)}">${escapeHtml(project.name)}</a></h3>
-      <div class="project-card-meta">
-        <span class="status-pill">${escapeHtml(project.approval_status)}</span>
-        <span class="status-pill">${escapeHtml(project.verification_status)}</span>
+      <div class="project-card-heading">
+        <div class="project-card-logo-slot">
+          <img class="project-card-logo" src="${escapeHtml(projectLogo)}" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="project-card-title">
+          <h3><a class="project-card-link" href="#/projects/${encodeURIComponent(project.slug)}">${escapeHtml(project.name)}</a></h3>
+          <div class="project-card-meta">
+            <span class="status-pill">${escapeHtml(project.approval_status)}</span>
+            <span class="status-pill">${escapeHtml(project.verification_status)}</span>
+          </div>
+        </div>
       </div>
       <a class="project-card-link" href="${escapeHtml(project.website_url)}" target="_blank" rel="noopener noreferrer">
         Visit source
       </a>
     </article>
   `;
+}
+
+function getProjectLogo(logoUrl) {
+  if (typeof logoUrl !== "string" || !logoUrl.trim()) return defaultProjectLogo;
+
+  try {
+    const parsedUrl = new URL(logoUrl, window.location.origin);
+    if (parsedUrl.protocol === "http:" || parsedUrl.protocol === "https:") {
+      return parsedUrl.href;
+    }
+  } catch {
+    return defaultProjectLogo;
+  }
+
+  return defaultProjectLogo;
 }
 
 function filteredProjects() {
@@ -184,6 +208,14 @@ function directoryMarkup(limit = null) {
 }
 
 function bindDirectory() {
+  app.querySelectorAll(".project-card-logo").forEach((image) => {
+    image.addEventListener("error", () => {
+      if (image.dataset.fallbackApplied) return;
+      image.dataset.fallbackApplied = "true";
+      image.src = defaultProjectLogo;
+    });
+  });
+
   const search = app.querySelector(".search-input");
   search?.addEventListener("input", (event) => {
     searchTerm = event.target.value;

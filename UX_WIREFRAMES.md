@@ -9,6 +9,7 @@
 - Secondary text: `#C4C7D0`.
 - Gold accent: `#F5A623`.
 - Purple accent: `#9D00FF`.
+- Dark mode is the default; Light Purple Mode is an optional persisted theme.
 - No animated hero, parallax, or overcrowded tables.
 - All public project content must come from the approved seed data and pass the publication/review checks.
 - The 4 pending/outreach items are never rendered or linked.
@@ -19,7 +20,7 @@
 
 ```text
 +--------------------------------+
-| P | PridePulse          Menu  |
+| [PridePulse logo] [sun] [hamb] |
 +--------------------------------+
 | [drawer links]                 |
 | Home                           |
@@ -42,8 +43,8 @@
 
 ```text
 +------------------------------------------------------------------+
-| P PridePulse  Home Explore Projects Creators Updates Digest About|
-|                                      [Submit a Project]         |
+| [PridePulse logo] Home Explore Projects Creators Updates Digest |
+|                                      About [sun] [Submit Project]|
 +------------------------------------------------------------------+
 | Main page content                                                |
 +------------------------------------------------------------------+
@@ -68,14 +69,16 @@
    - Source-domain filter chips
    - Compact project cards
    - View all link
-4. Footer disclaimer
+4. Footer bar
+   - PridePulse logo only on the left
+   - Independence disclaimer and attribution on the right
 ```
 
 ### Desktop hierarchy
 
 ```text
 +------------------------------------------------------------------+
-| Hero copy                            | Brand placeholder / P mark|
+| Hero copy                            | Lion P emblem             |
 | Eyebrow                                                           |
 | Beyond the Roar. Lots to Discover.                                |
 | Description                                                       |
@@ -88,7 +91,7 @@
 +------------------------------------------------------------------+
 ```
 
-The cards show the approved name, Approved and Verified pills, and an external source link. No counts or metrics appear.
+The cards show a logo/emblem slot, approved name, Approved and Verified pills, and an external source link. Use a supplied logo when present, otherwise `/assets/lion-p-icon.png`. No counts or metrics appear.
 
 ## Explore / Directory
 
@@ -107,8 +110,8 @@ Empty state if no match
 
 ```text
 [Search project or source]             [Source-domain filters]
-[Approved project card] [Approved project card] [Approved project card]
-[Approved project card] [Approved project card] [Approved project card]
+[Emblem + title + badges] [Emblem + title + badges]
+[Emblem + title + badges] [Emblem + title + badges]
 ```
 
 Filters are derived from the supplied `website_url` domains only. The 11 approved items are the only source records. No fake categories or rankings are introduced.
@@ -208,6 +211,18 @@ It will not appear publicly until reviewed and approved.
 ```
 
 The foundation stores submissions locally as `Pending Review`. A production implementation must validate and store them server-side with RLS and never expose pending submissions publicly.
+
+## Footer
+
+```text
+Desktop: [PridePulse full logo]        [Independence disclaimer]
+                                        [Attribution]
+
+Mobile:
+[PridePulse full logo]
+[Independence disclaimer]
+[Attribution]
+```
 
 ## Accessibility
 
