@@ -13,6 +13,10 @@
   --pp-secondary-text: #c4c7d0;
   --pp-muted-text: #c9a6ff;
   --pp-primary-button-text: #ffffff;
+  --pp-focus-ring: #c9a6ff;
+  --pp-link-hover: #f5a623;
+  --pp-gold-text: #f5a623;
+  --pp-error-text: #ffb4ab;
 
   --pp-heading-font: Inter, ui-sans-serif, system-ui, sans-serif;
   --pp-body-font: Inter, ui-sans-serif, system-ui, sans-serif;
@@ -36,6 +40,10 @@
   --pp-secondary-text: #5b467d;
   --pp-muted-text: #7e22ce;
   --pp-primary-button-text: #ffffff;
+  --pp-focus-ring: #6b21a8;
+  --pp-link-hover: #854d0e;
+  --pp-gold-text: #854d0e;
+  --pp-error-text: #b42318;
 }
 
 * {

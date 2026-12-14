@@ -35,3 +35,13 @@
 - [ ] Add an admin authorization strategy using trusted JWT `app_metadata`.
 - [ ] Configure trusted server/Edge Function policies for editorial publishing.
 - [ ] Verify public policies with signed-out and signed-in test users.
+- [ ] Verify authenticated submitters can read only their own allowed fields and cannot read or set reviewer-only fields such as `review_notes`.
+
+## Batch 3 publication workflow
+
+- [ ] Apply and review the updated `supabase/schema.sql` in a non-production Supabase project.
+- [ ] Configure trusted editorial roles and server-side publishing actions for projects, creators, updates, and digest editions.
+- [ ] Test that public reads exclude pending/unreviewed records, creators without publication consent, unpermitted images, and digests without reviewer identity/time or source references.
+- [ ] Connect submissions to a shared moderation queue; the current project submission form stores drafts in this browser only.
+- [ ] Supply only source-backed, human-reviewed update and digest records; creator spotlights also require recorded consent and attribution.
+- [ ] Implement Cronos ownership verification only after all network, collection, token-standard, threshold, and server-side provider decisions above are confirmed.

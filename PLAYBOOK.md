@@ -20,11 +20,15 @@ The current app is a Vite front end. Supabase is not connected yet, so the publi
 
 - `#/` - home and a compact approved-directory preview
 - `#/explore` - searchable directory with source-domain filters
+- `#/search?q=...` - global results for approved projects and published creator/update records
 - `#/projects` and `#/projects/:slug` - project directory and detail pages
-- `#/creators` - creator page foundation
-- `#/updates` - community updates foundation
-- `#/digest` - weekly digest foundation
+- `#/creators` and `#/creators/:slug` - consented creator spotlights and profiles
+- `#/updates` and `#/updates/:slug` - source-linked Ecosystem Pulse updates
+- `#/digest` and `#/digest/:slug` - reviewed Weekly Roar archive and editions
 - `#/about` - mission and independence statement
+- `#/editorial-policy` - review, sourcing, AI, and image-permission standards
+- `#/verification-methodology` - status scope and limitations
+- `#/submission-guidelines` - submission and correction guidance
 
 The Submit a Project flow is currently a modal. It stores entries in browser `localStorage` as `Pending Review`; it is not connected to a database.
 
@@ -33,9 +37,12 @@ The Submit a Project flow is currently a modal. It stores entries in browser `lo
 - The only current public project source is `supabase/seed_approved_projects.json`.
 - Render only records with `human_reviewed: true`, `is_published: true`, `approval_status: "Approved"`, and `verification_status: "Verified"`.
 - Keep `supabase/pending_outreach_items.json` separate. Do not import or display its entries publicly.
-- Project cards may use a supplied `logo_url`; otherwise use `/assets/lion-p-icon.png`. Do not add made-up logos or project descriptions.
+- Project cards may use supplied artwork from `logo_url`; otherwise show a labeled category-based fallback, not the PridePulse logo as project art. Do not add made-up logos or project descriptions.
 - Create or publish curated content only after its details have been supplied and reviewed.
-- AI-assisted digest material must receive human review before publication.
+- Creator spotlights require explicit publication consent, human review, and source attribution. Show supplied images only when image permission is recorded.
+- Updates require human review, publication status, and a safe HTTP(S) source. Show supplied images only when image permission is recorded.
+- Digest editions require human review, reviewer identity and timestamp, publication status, and at least one safe source reference. AI-assisted digest material must receive human review before publication.
+- Empty states are expected while no approved creators, updates, or editions exist. Do not populate them with fabricated records.
 
 ## Visual system and assets
 
@@ -47,8 +54,10 @@ The Submit a Project flow is currently a modal. It stores entries in browser `lo
 ## Supabase and security
 
 - `supabase/schema.sql` is a starter schema; it has not been applied to a Supabase project.
+- The starter schema includes publication gates and association tables for consented creators and reviewed digest editions. It has not been exercised against a live Supabase project.
 - Configure and verify RLS before connecting public or authenticated writes.
 - Public content must be both reviewed and published; submissions remain private/pending until approved into curated content.
+- Submitters can read only their own non-sensitive submission fields; reviewer-only `review_notes` must not be selectable by `anon` or `authenticated`. Submitter inserts are limited to submission fields.
 - Never put service-role keys, wallet signatures, or other secrets in browser code or Git.
 - Put machine-specific credentials in a local `.env` file, which is ignored by `.gitignore`. Share variable names/placeholders only in `.env.example`; never include real values.
 - Cronos Loaded Lions ownership verification is not implemented. Use `SETUP_CHECKLIST.md` to track the still-needed network, collection, and verification decisions.
