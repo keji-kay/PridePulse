@@ -1,6 +1,7 @@
 import "./styles.css";
+import approvedSeed from "../supabase/seed_approved_projects.json";
 
-const seedUrl = "/supabase/seed_approved_projects.json";
+const assetUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
 
 const app = document.querySelector("#app");
 const themeStorageKey = "pridepulse-theme";
@@ -165,7 +166,7 @@ function layout(content) {
     <header class="site-header">
       <nav class="nav-shell" aria-label="Primary navigation">
         <a class="brand" href="#/" aria-label="PRIDEPULSE home">
-          <img class="brand-logo" src="/assets/pridepulse-header-logo.png" alt="PRIDEPULSE" />
+          <img class="brand-logo" src="${assetUrl("assets/pridepulse-header-logo.png")}" alt="PRIDEPULSE" />
         </a>
         <div class="nav-links" id="nav-links">
           ${navLink("#/", "Home")}
@@ -199,7 +200,7 @@ function layout(content) {
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-brand">
-          <img class="footer-mark" src="/assets/pridepulse-logo.png" alt="PRIDEPULSE" />
+          <img class="footer-mark" src="${assetUrl("assets/pridepulse-logo.png")}" alt="PRIDEPULSE" />
         </div>
         <nav class="footer-navigation" aria-label="Footer navigation">
           <div class="footer-link-group">
@@ -1034,7 +1035,7 @@ function homeRoute() {
         </div>
         <div class="hero-visual" aria-hidden="true">
           <span class="hero-pulse"></span>
-          <img src="/assets/lion-p-icon.png" alt="" />
+          <img src="${assetUrl("assets/lion-p-icon.png")}" alt="" />
         </div>
       </div>
     </section>
@@ -1708,7 +1709,7 @@ function aboutRoute() {
             <span class="about-orbit-line about-orbit-line-two"></span>
             <span class="about-orbit-line about-orbit-line-three"></span>
             <div class="about-hero-logo-node">
-              <img src="/assets/pridepulse-header-logo.png" alt="PridePulse" />
+              <img src="${assetUrl("assets/pridepulse-header-logo.png")}" alt="PridePulse" />
             </div>
             <span class="about-orbit-tag about-tag-projects">Projects</span>
             <span class="about-orbit-tag about-tag-creators">Creators</span>
@@ -1831,7 +1832,7 @@ function aboutRoute() {
               </g>
               <g class="about-network-center">
                 <circle cx="420" cy="220" r="68"></circle>
-                <image href="/assets/lion-p-icon.png" x="387" y="187" width="66" height="66" />
+                <image href="${assetUrl("assets/lion-p-icon.png")}" x="387" y="187" width="66" height="66" />
                 <text x="420" y="305" text-anchor="middle">PridePulse</text>
               </g>
               ${cohortNodes.map(([id, label, x, y, tip]) => `
@@ -2224,13 +2225,10 @@ function bindSubmissionTriggers() {
 }
 
 async function loadProjects() {
-  const response = await fetch(seedUrl);
-  if (!response.ok) throw new Error("Could not load approved project seed.");
-  const seed = await response.json();
-  projects = getPublishedProjects(seed);
-  creators = getPublishedCreators(seed);
-  communityUpdates = getPublishedUpdates(seed);
-  digestEditions = getPublishedDigestEditions(seed);
+  projects = getPublishedProjects(approvedSeed);
+  creators = getPublishedCreators(approvedSeed);
+  communityUpdates = getPublishedUpdates(approvedSeed);
+  digestEditions = getPublishedDigestEditions(approvedSeed);
 }
 
 function route(focusHeading = false) {
